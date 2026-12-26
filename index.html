@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TSM ACADEMY V1</title>
+
+<style>
+*{
+ box-sizing:border-box;
+}
+body{
+ margin:0;
+ background:#0b0d13;
+ color:#fff;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:25px;
+ background:#141721;
+ border-bottom:3px solid #ff3030;
+ text-align:center;
+}
+header h1{
+ margin:0;
+ letter-spacing:3px;
+}
+header span{
+ color:#ff4141;
+}
+header p{
+ color:#a5a9b6;
+}
+main{
+ max-width:850px;
+ margin:auto;
+ padding:20px;
+}
+.card{
+ background:#171b27;
+ border:1px solid #2c3142;
+ border-radius:15px;
+ padding:22px;
+ margin-bottom:18px;
+}
+h2,h3{
+ color:#ff5353;
+}
+p{
+ line-height:1.7;
+ color:#d4d7df;
+}
+button{
+ border:none;
+ border-radius:10px;
+ padding:13px 18px;
+ background:#e82f3c;
+ color:white;
+ cursor:pointer;
+ font-size:15px;
+ font-weight:bold;
+}
+button:hover{
+ background:#ff4855;
+}
+.menu{
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-bottom:20px;
+}
+.menu button{
+ flex:1;
+ min-width:120px;
+}
+.option{
+ display:block;
+ width:100%;
+ margin:10px 0;
+ text-align:left;
+ background:#262b3a;
+ border:1px solid #363d50;
+}
+.option:hover{
+ background:#353d50;
+}
+.option.correct{
+ background:#167844;
+}
+.option.wrong{
+ background:#ad2635;
+}
+.option:disabled{
+ cursor:default;
+}
+.hidden{
+ display:none;
+}
+.timer-track{
+ height:10px;
+ background:#303545;
+ border-radius:20px;
+ overflow:hidden;
+}
+#timerBar{
+ height:100%;
+ width:100%;
+ background:#ff3c49;
+ transition:width .2s linear;
+}
+#timer{
+ font-size:30px;
+ font-weight:bold;
+ color:#ff5353;
+}
+#feedback{
+ padding:15px;
+ border-radius:10px;
+ background:#242a39;
+ margin-top:15px;
+ line-height:1.6;
+}
+.result{
+ font-size:52px;
+ color:#ff5353;
+ font-weight:bold;
+}
+.tag{
+ color:#ff6868;
+ font-size:12px;
+ letter-spacing:2px;
+}
+footer{
+ text-align:center;
+ padding:20px;
+ color:#858a9a;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <p class="tag">BELAJAR • LATIHAN • BERKEMBANG</p>
+ <h1>TSM <span>ACADEMY</span></h1>
+ <p>Teknik Sepeda Motor — Version 1</p>
+</header>
+
+<main>
+
+<div class="menu">
+ <button onclick="showPage('home')">Beranda</button>
+ <button onclick="showPage('materi')">Materi</button>
+ <button onclick="showPage('quiz')">Kuis</button>
+</div>
+
+<section id="home" class="page">
+ <div class="card">
+  <p class="tag">WELCOME TO TSM ACADEMY</p>
+  <h2>Belajar Teknik Sepeda Motor</h2>
+  <p>
+   Website pembelajaran dasar Teknik Sepeda Motor.
+   Pelajari cara kerja mesin, kelistrikan, sistem bahan
+   bakar, dan alat ukur melalui materi serta latihan soal.
+  </p>
+  <button onclick="showPage('materi')">
+   Mulai Belajar
+  </button>
+ </div>
+
+ <div class="card">
+  <h3>Materi tersedia</h3>
+  <p>01 — Mesin 4 langkah</p>
+  <p>02 — Komponen mesin</p>
+  <p>03 — Sistem kelistrikan</p>
+  <p>04 — Sistem bahan bakar</p>
+  <p>05 — Alat ukur mekanik</p>
+  <button onclick="showPage('quiz')">
+   Mulai Kuis
+  </button>
+ </div>
+</section>
+
+<section id="materi" class="page hidden">
+
+ <div class="card">
+  <p class="tag">MATERI 01</p>
+  <h2>Mesin 4 Langkah</h2>
+  <p>
+   Mesin 4 langkah merupakan mesin pembakaran dalam
+   yang menyelesaikan satu siklus kerja melalui empat
+   gerakan piston dan dua putaran poros engkol.
+  </p>
+  <h3>1. Langkah Hisap</h3>
+  <p>
+   Piston bergerak dari Titik Mati Atas (TMA) menuju
+   Titik Mati Bawah (TMB). Katup masuk terbuka dan
+   katup buang tertutup. Pada mesin bensin,
+   campuran udara dan bahan bakar atau udara saja,
+   tergantung sistem pemasukan, masuk ke silinder.
+  </p>
+  <h3>2. Langkah Kompresi</h3>
+  <p>
+   Piston bergerak dari TMB menuju TMA. Kedua katup
+   tertutup sehingga campuran udara dan bahan bakar
+   dimampatkan. Tekanan dan suhu meningkat.
+  </p>
+  <h3>3. Langkah Usaha</h3>
+  <p>
+   Menjelang akhir kompresi, busi memercikkan bunga
+   api. Pembakaran meningkatkan tekanan gas sehingga
+   piston terdorong menuju TMB. Gerakan piston
+   diteruskan menjadi putaran poros engkol.
+  </p>
+  <h3>4. Langkah Buang</h3>
+  <p>
+   Piston bergerak dari TMB menuju TMA. Katup buang
+   terbuka dan gas sisa pembakaran keluar menuju
+   saluran pembuangan.
+  </p>
+  <p>
+   Keempat langkah ini terjadi berulang selama mesin
+   bekerja.
+  </p>
+ </div>
+
+ <div class="card">
+  <p class="tag">MATERI 02</p>
+  <h2>Komponen Utama Mesin</h2>
+  <h3>Piston</h3>
+  <p>
+   Piston bergerak naik turun di dalam silinder.
+   Piston menerima tekanan hasil pembakaran dan
+   meneruskannya melalui batang piston.
+  </p>
+  <h3>Batang Piston</h3>
+  <p>
+   Menghubungkan piston dengan poros engkol dan
+   meneruskan gaya antara keduanya.
+  </p>
+  <h3>Poros Engkol / Crankshaft</h3>
+  <p>
+   Mengubah gerakan bolak-balik piston menjadi
+   gerakan berputar yang diteruskan melalui sistem
+   pemindah tenaga.
+  </p>
+  <h3>Ring Piston</h3>
+  <p>
+   Membantu menjaga kerapatan ruang pembakaran,
+   mengontrol lapisan oli pada dinding silinder,
+   serta membantu perpindahan panas.
+  </p>
+  <h3>Camshaft / Poros Nok</h3>
+  <p>
+   Mengatur waktu pembukaan dan penutupan katup
+   melalui mekanisme penggerak katup.
+  </p>
+  <h3>Katup</h3>
+  <p>
+   Katup masuk mengatur pemasukan ke silinder,
+   sedangkan katup buang mengatur keluarnya gas
+   sisa pembakaran.
+  </p>
+ </div>
+
+ <div class="card">
+  <p class="tag">MATERI 03</p>
+  <h2>Sistem Kelistrikan</h2>
+  <p>
+   Sistem kelistrikan sepeda motor menyediakan,
+   mengatur, dan menyalurkan energi listrik untuk
+   berbagai komponen kendaraan.
+  </p>
+  <h3>Tegangan</h3>
+  <p>
+   Tegangan merupakan beda potensial listrik.
+   Satuannya adalah Volt (V). Tegangan memberikan
+   dorongan yang menyebabkan muatan bergerak dalam
+   rangkaian tertutup.
+  </p>
+  <h3>Arus</h3>
+  <p>
+   Arus adalah laju aliran muatan listrik.
+   Satuannya Ampere (A).
+  </p>
+  <h3>Hambatan</h3>
+  <p>
+   Hambatan adalah ukuran perlawanan terhadap aliran
+   arus listrik. Satuannya Ohm (Ω).
+  </p>
+  <h3>Hukum Ohm</h3>
+  <p>
+   Hubungan tegangan, arus, dan hambatan:
+  </p>
+  <p><b>V = I × R</b></p>
+  <p>
+   V = tegangan (Volt)<br>
+   I = arus (Ampere)<br>
+   R = hambatan (Ohm)
+  </p>
+  <h3>Aki / Baterai</h3>
+  <p>
+   Menyimpan energi dalam bentuk kimia dan
+   menyediakan energi listrik bagi sistem kendaraan.
+  </p>
+  <h3>Sekring / Fuse</h3>
+  <p>
+   Melindungi rangkaian dari arus berlebih dengan
+   memutus rangkaian apabila batasnya terlampaui.
+  </p>
+  <h3>Relay</h3>
+  <p>
+   Sakelar yang dikendalikan secara elektrik.
+   Relay memungkinkan rangkaian pengendali
+   mengontrol rangkaian lain.
+  </p>
+ </div>
+
+ <div class="card">
+  <p class="tag">MATERI 04</p>
+  <h2>Sistem Bahan Bakar</h2>
+  <p>
+   Sistem bahan bakar bertugas menyediakan bahan
+   bakar yang dibutuhkan mesin agar proses
+   pembakaran dapat berlangsung.
+  </p>
+  <h3>Tangki</h3>
+  <p>
+   Menampung bahan bakar kendaraan.
+  </p>
+  <h3>Pompa Bahan Bakar</h3>
+  <p>
+   Pada sistem injeksi, pompa menyalurkan bahan
+   bakar menuju sistem penyaluran bertekanan.
+  </p>
+  <h3>Injektor</h3>
+  <p>
+   Mengabutkan bahan bakar sesuai perintah sistem
+   pengendali agar dapat bercampur dengan udara.
+  </p>
+  <h3>ECU</h3>
+  <p>
+   Electronic Control Unit mengolah informasi
+   dari sensor dan mengatur kerja aktuator,
+   termasuk injektor pada sistem injeksi.
+  </p>
+  <h3>Sensor TPS</h3>
+  <p>
+   Throttle Position Sensor mendeteksi posisi
+   bukaan throttle dan memberikan informasi
+   kepada ECU.
+  </p>
+  <h3>Karburator</h3>
+  <p>
+   Komponen pada sistem konvensional yang membantu
+   mencampurkan udara dan bahan bakar dengan
+   memanfaatkan perbedaan tekanan aliran udara.
+  </p>
+ </div>
+
+ <div class="card">
+  <p class="tag">MATERI 05</p>
+  <h2>Alat Ukur Mekanik</h2>
+  <h3>Jangka Sorong</h3>
+  <p>
+   Alat ukur yang dapat digunakan untuk mengukur
+   diameter luar, diameter dalam, dan kedalaman
+   benda. Tingkat ketelitian bergantung pada
+   jenis alat.
+  </p>
+  <h3>Mikrometer Luar</h3>
+  <p>
+   Digunakan untuk mengukur ketebalan atau diameter
+   luar benda dengan ketelitian tinggi. Contohnya
+   untuk mengukur diameter komponen berbentuk
+   silinder kecil.
+  </p>
+  <h3>Dial Gauge</h3>
+  <p>
+   Digunakan untuk mengetahui penyimpangan posisi
+   atau perubahan kecil pada permukaan benda,
+   misalnya pemeriksaan keolengan komponen.
+  </p>
+  <h3>Feeler Gauge</h3>
+  <p>
+   Kumpulan lembaran logam dengan ketebalan
+   tertentu yang digunakan untuk memeriksa celah.
+   Contohnya pemeriksaan celah katup.
+  </p>
+  <h3>Multimeter</h3>
+  <p>
+   Alat ukur kelistrikan yang dapat digunakan
+   untuk mengukur tegangan, hambatan, dan arus
+   sesuai fungsi serta pengaturan alat.
+  </p>
+  <button onclick="showPage('quiz')">
+   Lanjut ke Kuis
+  </button>
+ </div>
+
+</section>
+
+<section id="quiz" class="page hidden">
+
+ <div id="quizIntro" class="card">
+  <p class="tag">TSM ACADEMY TEST</p>
+  <h2>Uji Pemahaman</h2>
+  <p>Jumlah soal: 15</p>
+  <p>Waktu setiap soal: 15 detik</p>
+  <p>Setiap jawaban benar bernilai 1 poin.</p>
+  <p>
+   Setelah memilih jawaban atau waktu habis,
+   pembahasan akan ditampilkan.
+  </p>
+  <button onclick="startQuiz()">
+   Mulai Kuis
+  </button>
+ </div>
+
+ <div id="quizGame" class="card hidden">
+  <p id="progress"></p>
+  <div id="timer">15 detik</div>
+  <div class="timer-track">
+   <div id="timerBar"></div>
+  </div>
+  <h2 id="question"></h2>
+  <div id="options"></div>
+  <div id="feedback" class="hidden"></div>
+  <button id="nextBtn"
+          class="hidden"
+          onclick="nextQuestion()">
+   Soal Berikutnya
+  </button>
+ </div>
+
+ <div id="result" class="card hidden">
+  <p class="tag">HASIL BELAJAR</p>
+  <h2>Kuis Selesai!</h2>
+  <div id="score" class="result"></div>
+  <p id="summary"></p>
+  <h3>Pembahasan</h3>
+  <div id="review"></div>
+  <button onclick="startQuiz()">
+   Ulangi Kuis
+  </button>
+ </div>
+
+</section>
+
+</main>
+
+<footer>
+ TSM ACADEMY V1 © 2026
+</footer>
+
+<script>
+
+const questions=[
+
+{
+ q:"Berapa langkah dalam satu siklus mesin 4 langkah?",
+ a:["2 langkah","3 langkah","4 langkah","6 langkah"],
+ correct:2,
+ explanation:"Satu siklus terdiri dari hisap, kompresi, usaha, dan buang."
+},
+
+{
+ q:"Pada langkah hisap, piston bergerak dari mana ke mana?",
+ a:["TMB ke TMA","TMA ke TMB","Diam di TMA","Diam di TMB"],
+ correct:1,
+ explanation:"Piston bergerak dari TMA menuju TMB untuk membantu memasukkan udara atau campuran ke silinder."
+},
+
+{
+ q:"Apa fungsi utama poros engkol?",
+ a:["Menyimpan bensin","Mengukur arus","Mengubah gerakan piston menjadi putaran","Membuka tangki"],
+ correct:2,
+ explanation:"Poros engkol mengubah gerakan bolak-balik piston menjadi gerakan berputar."
+},
+
+{
+ q:"Kapan tekanan hasil pembakaran mendorong piston?",
+ a:["Langkah usaha","Langkah hisap","Langkah buang","Saat mesin mati"],
+ correct:0,
+ explanation:"Pada langkah usaha, tekanan hasil pembakaran mendorong piston menuju TMB."
+},
+
+{
+ q:"Apa fungsi utama ring piston?",
+ a:["Menyalakan lampu","Membantu menjaga kerapatan dan mengontrol oli","Menyimpan bensin","Memutar roda secara langsung"],
+ correct:1,
+ explanation:"Ring piston membantu menjaga kerapatan ruang pembakaran dan mengontrol oli pada dinding silinder."
+},
+
+{
+ q:"Apa satuan tegangan listrik?",
+ a:["Ampere","Ohm","Watt","Volt"],
+ correct:3,
+ explanation:"Tegangan listrik diukur dalam Volt (V)."
+},
+
+{
+ q:"Apa satuan hambatan listrik?",
+ a:["Ohm","Volt","Ampere","Liter"],
+ correct:0,
+ explanation:"Hambatan listrik dinyatakan dalam Ohm (Ω)."
+},
+
+{
+ q:"Jika tegangan 12 V dan hambatan 6 Ohm, berapa arusnya?",
+ a:["72 A","6 A","2 A","18 A"],
+ correct:2,
+ explanation:"I = V ÷ R = 12 ÷ 6 = 2 Ampere."
+},
+
+{
+ q:"Apa fungsi sekring?",
+ a:["Menambah bahan bakar","Melindungi rangkaian dari arus berlebih","Menaikkan suhu mesin","Mengukur diameter"],
+ correct:1,
+ explanation:"Sekring memutus rangkaian ketika arus melebihi batasnya."
+},
+
+{
+ q:"Apa fungsi utama relay?",
+ a:["Sakelar yang dikendalikan secara elektrik","Mengukur tekanan ban","Menyimpan bensin","Mendinginkan piston"],
+ correct:0,
+ explanation:"Relay merupakan sakelar yang dikendalikan oleh rangkaian listrik."
+},
+
+{
+ q:"Apa fungsi injektor?",
+ a:["Mengukur diameter","Menggerakkan rantai","Mengabutkan bahan bakar","Menyimpan oli"],
+ correct:2,
+ explanation:"Injektor mengabutkan bahan bakar agar dapat bercampur dengan udara."
+},
+
+{
+ q:"Komponen apa yang mengolah informasi sensor pada sistem injeksi?",
+ a:["Piston","ECU","Roda","Rantai"],
+ correct:1,
+ explanation:"ECU menerima dan mengolah informasi sensor untuk mengendalikan aktuator."
+},
+
+{
+ q:"Apa fungsi jangka sorong?",
+ a:["Mengukur tegangan","Mengukur suhu","Mengukur diameter dan kedalaman","Mengisi aki"],
+ correct:2,
+ explanation:"Jangka sorong dapat mengukur dimensi luar, dalam, dan kedalaman."
+},
+
+{
+ q:"Alat apa yang digunakan untuk memeriksa celah katup?",
+ a:["Feeler gauge","Tang","Obeng","Palu"],
+ correct:0,
+ explanation:"Feeler gauge memiliki lembaran dengan ketebalan tertentu untuk memeriksa celah."
+},
+
+{
+ q:"Apa fungsi mikrometer luar?",
+ a:["Mengukur volume bensin","Mengukur diameter luar atau ketebalan dengan teliti","Mengukur tegangan aki","Mengukur putaran mesin"],
+ correct:1,
+ explanation:"Mikrometer luar digunakan untuk mengukur diameter luar atau ketebalan benda dengan ketelitian tinggi."
+}
+
+];
+
+let current=0;
+let score=0;
+let remaining=15;
+let timer=null;
+let locked=false;
+let answers=[];
+
+function showPage(page){
+ clearInterval(timer);
+
+ document.querySelectorAll(".page")
+ .forEach(el=>el.classList.add("hidden"));
+
+ document.getElementById(page)
+ .classList.remove("hidden");
+
+ if(page==="quiz"){
+  document.getElementById("quizIntro")
+   .classList.remove("hidden");
+  document.getElementById("quizGame")
+   .classList.add("hidden");
+  document.getElementById("result")
+   .classList.add("hidden");
+ }
+
+ window.scrollTo(0,0);
+}
+
+function startQuiz(){
+ clearInterval(timer);
+
+ current=0;
+ score=0;
+ answers=[];
+
+ document.getElementById("quizIntro")
+ .classList.add("hidden");
+
+ document.getElementById("result")
+ .classList.add("hidden");
+
+ document.getElementById("quizGame")
+ .classList.remove("hidden");
+
+ loadQuestion();
+}
+
+function loadQuestion(){
+ clearInterval(timer);
+ locked=false;
+ remaining=15;
+
+ const item=questions[current];
+
+ document.getElementById("progress").textContent=
+ "SOAL "+(current+1)+" / "+questions.length+
+ " | SKOR: "+score;
+
+ document.getElementById("question").textContent=item.q;
+
+ document.getElementById("feedback")
+ .classList.add("hidden");
+
+ document.getElementById("nextBtn")
+ .classList.add("hidden");
+
+ const options=document.getElementById("options");
+ options.innerHTML="";
+
+ item.a.forEach((answer,index)=>{
+  const btn=document.createElement("button");
+  btn.className="option";
+  btn.textContent=String.fromCharCode(65+index)+". "+answer;
+  btn.onclick=()=>answerQuestion(index);
+  options.appendChild(btn);
+ });
+
+ updateTimer();
+
+ timer=setInterval(()=>{
+  remaining--;
+  updateTimer();
+
+  if(remaining<=0){
+   answerQuestion(null);
+  }
+ },1000);
+}
+
+function updateTimer(){
+ document.getElementById("timer").textContent=
+ remaining+" detik";
+
+ document.getElementById("timerBar").style.width=
+ (remaining/15*100)+"%";
+}
+
+function answerQuestion(selected){
+ if(locked)return;
+
+ locked=true;
+ clearInterval(timer);
+
+ const item=questions[current];
+ const buttons=document.querySelectorAll(".option");
+ const correct=selected===item.correct;
+
+ if(correct)score++;
+
+ answers.push({
+  question:item.q,
+  selected:selected,
+  correct:item.correct,
+  choices:item.a,
+  explanation:item.explanation
+ });
+
+ buttons.forEach((btn,index)=>{
+  btn.disabled=true;
+
+  if(index===item.correct){
+   btn.classList.add("correct");
+  }else if(index===selected){
+   btn.classList.add("wrong");
+  }
+ });
+
+ const feedback=document.getElementById("feedback");
+
+ feedback.textContent=
+ (selected===null?"Waktu habis!":
+ correct?"Jawaban benar!":"Jawaban belum tepat.")+
+ " Jawaban yang benar: "+
+ item.a[item.correct]+". "+
+ item.explanation;
+
+ feedback.classList.remove("hidden");
+
+ const next=document.getElementById("nextBtn");
+ next.textContent=
+ current===questions.length-1?
+ "Lihat Hasil":"Soal Berikutnya";
+
+ next.classList.remove("hidden");
+}
+
+function nextQuestion(){
+ current++;
+
+ if(current<questions.length){
+  loadQuestion();
+ }else{
+  showResult();
+ }
+}
+
+function showResult(){
+ clearInterval(timer);
+
+ document.getElementById("quizGame")
+ .classList.add("hidden");
+
+ document.getElementById("result")
+ .classList.remove("hidden");
+
+ const total=questions.length;
+ const grade=Math.round(score/total*100);
+
+ document.getElementById("score").textContent=
+ grade+"/100";
+
+ document.getElementById("summary").textContent=
+ "Benar: "+score+" | Salah atau terlewat: "+
+ (total-score);
+
+ const review=document.getElementById("review");
+ review.innerHTML="";
+
+ answers.forEach((item,index)=>{
+  const div=document.createElement("div");
+  div.className="card";
+
+  const chosen=item.selected===null?
+  "Tidak dijawab":item.choices[item.selected];
+
+  div.innerHTML=
+  "<h3>Soal "+(index+1)+"</h3>"+
+  "<p>"+item.question+"</p>"+
+  "<p>Jawabanmu: "+chosen+"</p>"+
+  "<p>Jawaban benar: "+
+  item.choices[item.correct]+"</p>"+
+  "<p>"+item.explanation+"</p>";
+
+  review.appendChild(div);
+ });
+
+ window.scrollTo(0,0);
+}
+
+</script>
+
+</body>
+</html>
